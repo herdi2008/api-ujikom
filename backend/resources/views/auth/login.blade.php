@@ -99,6 +99,13 @@
                 <p class="text-slate-400 text-sm">Masuk ke akun kamu untuk melanjutkan.</p>
             </div>
 
+            <!-- Alert Sukses (setelah register) -->
+            @if(session('success'))
+                <div class="mb-5 p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl text-sm">
+                    {{ session('success') }}
+                </div>
+            @endif
+
             <!-- Alert Error Session -->
             @if(session('error'))
                 <div class="mb-5 flex items-start gap-2.5 p-3.5 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm">
@@ -167,6 +174,11 @@
                     </svg>
                 </button>
             </form>
+
+            <p class="text-center text-slate-400 text-sm mt-6">
+                Belum punya akun?
+                <a href="{{ route('register') }}" class="text-cyan-400 font-semibold hover:text-cyan-300 transition">Daftar</a>
+            </p>
 
             <p class="text-center text-slate-600 text-xs mt-8">
                 &copy; {{ date('Y') }} AlatKu — Sistem Peminjaman Alat
