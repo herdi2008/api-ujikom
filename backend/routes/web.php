@@ -122,4 +122,10 @@ Route::middleware(['auth', 'role.peminjam'])->prefix('peminjam')->name('peminjam
     Route::post('/peminjaman/ajukan', [PeminjamController::class, 'ajukanPeminjaman'])->name('peminjaman.ajukan');
     Route::get('/peminjaman/riwayat', [PeminjamController::class, 'riwayatPeminjaman'])->name('riwayat');
     Route::post('/riwayat/{id}/ajukan-pengembalian', [PeminjamController::class, 'ajukanPengembalian'])->name('riwayat.ajukanPengembalian');
+
+ Route::post('/riwayat/{id}/ajukan-pengembalian', [PeminjamController::class, 'ajukanPengembalian'])->name('riwayat.ajukanPengembalian');
+
+    // Profil
+    Route::get('/profil', [PeminjamController::class, 'profil'])->name('profil');
+    Route::post('/profil/foto', [PeminjamController::class, 'updateFoto'])->name('profil.foto');
 });

@@ -118,9 +118,14 @@
 
                         {{-- Kolom kiri: info peminjam --}}
                         <div class="lg:w-64 flex-shrink-0 p-5 {{ $leftBg }} border-b lg:border-b-0 lg:border-r border-gray-200 flex lg:flex-col gap-4 lg:gap-3 items-center lg:items-start">
-                            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0 {{ $avatarBg }}">
-                                {{ strtoupper(substr($item->user->name ?? 'U', 0, 1)) }}
-                            </div>
+                                                       @if($item->user?->foto_profile)
+                                <img src="{{ asset('storage/' . $item->user->foto_profile) }}" alt="Foto {{ $item->user->name }}"
+                                    class="w-12 h-12 rounded-full object-cover flex-shrink-0">
+                            @else
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0 {{ $avatarBg }}">
+                                    {{ strtoupper(substr($item->user->name ?? 'U', 0, 1)) }}
+                                </div>
+                            @endif
                             <div class="flex-1">
                                 <p class="font-bold text-gray-900 leading-tight">{{ $item->user->name ?? 'User Dihapus' }}</p>
                                 <span class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-1 rounded-full text-xs font-semibold {{ $badgeColor }}">

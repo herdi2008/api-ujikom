@@ -9,6 +9,7 @@ use App\Models\DetailPinjam;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class PeminjamController extends Controller
 {
@@ -122,5 +123,36 @@ class PeminjamController extends Controller
         return redirect()
             ->back()
             ->with('success', 'Pengembalian diajukan, menunggu verifikasi petugas.');
+    }
+
+    /**
+     * Menampilkan halaman profil.
+     */
+    public function profil()
+    {
+        return view('peminjam.profil', ['user' => Auth::user()]);
+    }
+
+    /**
+     * Upload / ganti foto profil.
+     */
+    public function updateFoto(Request $request)
+    {
+        $request->validate([
+            'foto' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $user = $request->user();
+        $lama = $user->foto_profile;
+
+        $user->update([
+            'foto_profile' => $request->file('foto')->store('foto-profil', 'public'),
+        ]);
+
+        if ($lama) {
+            Storage::disk('public')->delete($lama);
+        }
+
+        return back()->with('success', 'Foto profil berhasil diperbarui.');
     }
 }

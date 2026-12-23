@@ -19,6 +19,7 @@
         'peminjam' => [
             ['Katalog Alat',           'peminjam.katalog', 'peminjam.katalog', 'box'],
             ['Riwayat & Pengembalian', 'peminjam.riwayat', 'peminjam.riwayat', 'history'],
+            ['Profil Saya',            'peminjam.profil',  'peminjam.profil',  'users'],
         ],
     ];
 
@@ -51,7 +52,7 @@
     <div class="flex h-screen overflow-hidden">
 
         {{-- SIDEBAR --}}
-        <aside class="w-64 bg-gray-900 text-white flex flex-col hidden md:flex">
+        <aside class="w-64 bg-gray-900 text-white flex-col hidden md:flex">
             <div class="p-5 text-xl font-bold tracking-wider border-b border-gray-800">
                 {{ $panelTitle }}
             </div>
@@ -70,8 +71,19 @@
             </nav>
 
             <div class="p-4 border-t border-gray-800 space-y-3">
-                <div class="text-sm text-gray-400">
-                    Logged in as: <span class="text-white font-semibold">{{ auth()->user()->name }}</span>
+                <div class="flex items-center gap-3">
+                    @if(auth()->user()->foto_profile)
+                        <img src="{{ asset('storage/' . auth()->user()->foto_profile) }}" alt="Foto profil"
+                            class="w-10 h-10 rounded-full object-cover shrink-0">
+                    @else
+                        <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center font-bold shrink-0">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        </div>
+                    @endif
+                    <div class="text-sm text-gray-400 min-w-0">
+                        Logged in as:
+                        <div class="text-white font-semibold truncate">{{ auth()->user()->name }}</div>
+                    </div>
                 </div>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
@@ -87,10 +99,15 @@
 
         {{-- KONTEN UTAMA --}}
         <div class="flex-1 flex flex-col overflow-y-auto">
-            <header class="bg-white shadow-sm h-16 flex items-center px-6 z-10">
+            <header class="bg-white shadow-sm h-16 flex items-center justify-between px-6 z-10">
                 <div class="text-lg font-semibold text-gray-800">
                     @yield('header-title', 'Dashboard')
                 </div>
+                @if($role === 'peminjam')
+                    <a href="{{ route('peminjam.profil') }}" class="md:hidden text-sm font-semibold text-emerald-700">
+                        Profil
+                    </a>
+                @endif
             </header>
 
             <main class="flex-1 p-6">

@@ -54,9 +54,14 @@
                 <div class="p-5">
                     <div class="flex items-start justify-between mb-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg flex-shrink-0">
-                                {{ strtoupper(substr($item->user->name ?? 'U', 0, 1)) }}
-                            </div>
+                                                        @if($item->user?->foto_profile)
+                                <img src="{{ asset('storage/' . $item->user->foto_profile) }}" alt="Foto {{ $item->user->name }}"
+                                    class="w-11 h-11 rounded-full object-cover flex-shrink-0">
+                            @else
+                                <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg flex-shrink-0">
+                                    {{ strtoupper(substr($item->user->name ?? 'U', 0, 1)) }}
+                                </div>
+                            @endif
                             <div>
                                 <p class="font-bold text-gray-900">{{ $item->user->name ?? 'User Dihapus' }}</p>
                                 <p class="text-xs text-gray-500">Mengajukan peminjaman</p>
